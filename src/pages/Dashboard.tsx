@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, Link } from "react-router-dom";
-import { Phone, Wifi, Zap, Tv, Globe, History, Users, LogOut, Wallet, Plus, User, Settings, Building2, Copy, Check, Gift, Bell, BookOpen, ShieldCheck } from "lucide-react";
+import { Phone, Wifi, Zap, Tv, Globe, History, Users, LogOut, Wallet, Plus, User, Settings, Building2, Copy, Check, Gift, Bell, BookOpen, ShieldCheck, Flame, PiggyBank, Briefcase, Store, Send, Split, Ticket, ArrowLeftRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/AuthContext";
@@ -346,6 +346,100 @@ const Dashboard = () => {
               </Card>
             </Link>
 
+          </div>
+        </div>
+
+        {/* Everyday Money & Business Tools */}
+        <div className="mb-5">
+          <h2 className="text-base font-semibold mb-2">More Tools & Rewards</h2>
+          <div className="grid grid-cols-2 gap-2">
+            <Link to="/rewards">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center mb-1.5">
+                    <Flame className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Daily Rewards</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/savings">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center mb-1.5">
+                    <PiggyBank className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Savings & Ajo</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/business">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center mb-1.5">
+                    <Briefcase className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Invoices & Debt Book</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/reseller">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-rose-500 flex items-center justify-center mb-1.5">
+                    <Store className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Agent / Reseller Mode</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/bulk-recharge">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center mb-1.5">
+                    <Send className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Bulk Recharge</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/airtime-to-cash">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-lime-600 flex items-center justify-center mb-1.5">
+                    <ArrowLeftRight className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Airtime to Cash</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/bill-split">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center mb-1.5">
+                    <Split className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Bill Split</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/events-dues">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-fuchsia-500 flex items-center justify-center mb-1.5">
+                    <Ticket className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Events & Dues</span>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         </div>
         {/* Recent Transactions */}

@@ -116,6 +116,93 @@ export type Database = {
         }
         Relationships: []
       }
+      airtime_to_cash_requests: {
+        Row: {
+          admin_note: string | null
+          airtime_amount: number
+          created_at: string
+          id: string
+          network: string
+          payout_amount: number
+          phone_number: string
+          processed_at: string | null
+          rate_percent: number
+          status: string
+          transfer_reference: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          airtime_amount: number
+          created_at?: string
+          id?: string
+          network: string
+          payout_amount: number
+          phone_number: string
+          processed_at?: string | null
+          rate_percent?: number
+          status?: string
+          transfer_reference?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          airtime_amount?: number
+          created_at?: string
+          id?: string
+          network?: string
+          payout_amount?: number
+          phone_number?: string
+          processed_at?: string | null
+          rate_percent?: number
+          status?: string
+          transfer_reference?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ajo_groups: {
+        Row: {
+          contribution_amount: number
+          created_at: string
+          current_cycle: number
+          frequency: string
+          id: string
+          members: Json
+          name: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contribution_amount: number
+          created_at?: string
+          current_cycle?: number
+          frequency?: string
+          id?: string
+          members?: Json
+          name: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contribution_amount?: number
+          created_at?: string
+          current_cycle?: number
+          frequency?: string
+          id?: string
+          members?: Json
+          name?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           bonus_popup_enabled: boolean
@@ -161,6 +248,162 @@ export type Database = {
           registration_bonus_enabled?: boolean
           singleton?: boolean
           updated_at?: string
+        }
+        Relationships: []
+      }
+      bill_splits: {
+        Row: {
+          created_at: string
+          id: string
+          participants: Json
+          status: string
+          title: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          participants?: Json
+          status?: string
+          title: string
+          total_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          participants?: Json
+          status?: string
+          title?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      bulk_recharge_groups: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          next_run_date: string | null
+          recipients: Json
+          schedule_frequency: string
+          service_type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          next_run_date?: string | null
+          recipients?: Json
+          schedule_frequency?: string
+          service_type?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          next_run_date?: string | null
+          recipients?: Json
+          schedule_frequency?: string
+          service_type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      business_debts: {
+        Row: {
+          amount_paid: number
+          created_at: string
+          customer_name: string
+          customer_phone: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          status: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_paid?: number
+          created_at?: string
+          customer_name: string
+          customer_phone?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          status?: string
+          total_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_paid?: number
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          status?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      business_invoices: {
+        Row: {
+          business_name: string
+          created_at: string
+          customer_name: string
+          customer_phone: string | null
+          id: string
+          invoice_number: string
+          items: Json
+          notes: string | null
+          status: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          business_name: string
+          created_at?: string
+          customer_name: string
+          customer_phone?: string | null
+          id?: string
+          invoice_number: string
+          items?: Json
+          notes?: string | null
+          status?: string
+          total_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          business_name?: string
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string | null
+          id?: string
+          invoice_number?: string
+          items?: Json
+          notes?: string | null
+          status?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -412,6 +655,45 @@ export type Database = {
           subject?: string
           template_key?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      event_collections: {
+        Row: {
+          amount: number
+          created_at: string
+          entries: Json
+          event_date: string | null
+          id: string
+          kind: string
+          title: string
+          updated_at: string
+          user_id: string
+          venue_or_note: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          entries?: Json
+          event_date?: string | null
+          id?: string
+          kind?: string
+          title: string
+          updated_at?: string
+          user_id: string
+          venue_or_note?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          entries?: Json
+          event_date?: string | null
+          id?: string
+          kind?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+          venue_or_note?: string | null
         }
         Relationships: []
       }
@@ -888,6 +1170,140 @@ export type Database = {
           },
         ]
       }
+      reseller_profiles: {
+        Row: {
+          business_phone: string | null
+          created_at: string
+          default_markup_percent: number
+          enabled: boolean
+          id: string
+          shop_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          business_phone?: string | null
+          created_at?: string
+          default_markup_percent?: number
+          enabled?: boolean
+          id?: string
+          shop_name?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          business_phone?: string | null
+          created_at?: string
+          default_markup_percent?: number
+          enabled?: boolean
+          id?: string
+          shop_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      reward_ledger: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          kind: string
+          points: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          id?: string
+          kind: string
+          points: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          kind?: string
+          points?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      savings_goals: {
+        Row: {
+          category: string
+          created_at: string
+          current_amount: number
+          id: string
+          status: string
+          target_amount: number
+          target_date: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          current_amount?: number
+          id?: string
+          status?: string
+          target_amount: number
+          target_date?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          current_amount?: number
+          id?: string
+          status?: string
+          target_amount?: number
+          target_date?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      savings_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          goal_id: string
+          id: string
+          kind: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          goal_id: string
+          id?: string
+          kind: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          goal_id?: string
+          id?: string
+          kind?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "savings_transactions_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "savings_goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transactions: {
         Row: {
           amount: number
@@ -972,6 +1388,42 @@ export type Database = {
         }
         Relationships: []
       }
+      user_rewards: {
+        Row: {
+          created_at: string
+          current_streak: number
+          id: string
+          last_checkin_date: string | null
+          longest_streak: number
+          points_balance: number
+          total_points_earned: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_streak?: number
+          id?: string
+          last_checkin_date?: string | null
+          longest_streak?: number
+          points_balance?: number
+          total_points_earned?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_streak?: number
+          id?: string
+          last_checkin_date?: string | null
+          longest_streak?: number
+          points_balance?: number
+          total_points_earned?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -1015,6 +1467,7 @@ export type Database = {
         }[]
       }
       claim_admin: { Args: never; Returns: boolean }
+      claim_daily_checkin: { Args: { p_user_id: string }; Returns: Json }
       cleanup_expired_otps: { Args: never; Returns: undefined }
       credit_wallet: {
         Args: { p_amount: number; p_profile_id: string }
@@ -1040,7 +1493,27 @@ export type Database = {
         Returns: boolean
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
+      process_airtime_to_cash: {
+        Args: {
+          p_admin_note?: string
+          p_decision: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
+      redeem_reward_points: {
+        Args: { p_points: number; p_user_id: string }
+        Returns: Json
+      }
       resolve_referral_code: { Args: { _code: string }; Returns: string }
+      savings_deposit: {
+        Args: { p_amount: number; p_goal_id: string; p_user_id: string }
+        Returns: Json
+      }
+      savings_withdraw: {
+        Args: { p_amount: number; p_goal_id: string; p_user_id: string }
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

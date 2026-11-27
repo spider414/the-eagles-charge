@@ -34,6 +34,14 @@ import TransactionDetail from "./pages/TransactionDetail";
 import NotFound from "./pages/NotFound";
 import Unsubscribe from "./pages/Unsubscribe";
 import Notifications from "./pages/Notifications";
+import Rewards from "./pages/Rewards";
+import Savings from "./pages/Savings";
+import BusinessTools from "./pages/BusinessTools";
+import ResellerMode from "./pages/ResellerMode";
+import BulkRecharge from "./pages/BulkRecharge";
+import BillSplit from "./pages/BillSplit";
+import EventsDues from "./pages/EventsDues";
+import AirtimeToCash from "./pages/AirtimeToCash";
 import AdminLayout from "@/components/AdminLayout";
 import AdminOverview from "./pages/admin/AdminOverview";
 import AdminEmail from "./pages/admin/AdminEmail";
@@ -95,6 +103,14 @@ const App = () => {
                   <Route path="/transaction/:id" element={<TransactionDetail />} />
                   <Route path="/unsubscribe" element={<Unsubscribe />} />
                   <Route path="/notifications" element={<Notifications />} />
+                  <Route path="/rewards" element={<Rewards />} />
+                  <Route path="/savings" element={<Savings />} />
+                  <Route path="/business" element={<BusinessTools />} />
+                  <Route path="/reseller" element={<ResellerMode />} />
+                  <Route path="/bulk-recharge" element={<BulkRecharge />} />
+                  <Route path="/bill-split" element={<BillSplit />} />
+                  <Route path="/events-dues" element={<EventsDues />} />
+                  <Route path="/airtime-to-cash" element={<AirtimeToCash />} />
                   <Route path="/admin" element={<AdminLayout />}>
                     <Route index element={<AdminOverview />} />
                     <Route path="email" element={<AdminEmail />} />
