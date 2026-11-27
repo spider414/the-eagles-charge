@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import PageTransition from "@/components/PageTransition";
+import { useWalletPayment } from "@/hooks/useWalletPayment";
 
 interface Recipient {
   name: string;
@@ -32,6 +33,7 @@ const BulkRecharge = () => {
   const { user, profile, isLoading, refreshProfile } = useAuth();
   const { toast } = useToast();
   const { formatCurrency } = useLanguage();
+  const { payWithWallet } = useWalletPayment();
 
   const [groups, setGroups] = useState<BulkGroup[]>([]);
   const [groupName, setGroupName] = useState("");
@@ -91,6 +93,7 @@ const BulkRecharge = () => {
   };
 
   const sendBulkAirtime = async (group: BulkGroup) => {
+    if (!user || sendingId) return;
     const total = group.recipients.reduce((s, r) => s + Number(r.amount || 0), 0);
     if ((profile?.wallet_balance ?? 0) < total) {
       toast({ title: "Insufficient wallet balance", description: `You need at least ${formatCurrency(total)} to recharge this group.`, variant: "destructive" });
@@ -101,10 +104,11 @@ const BulkRecharge = () => {
     let failed = 0;
     for (const r of group.recipients) {
       try {
-        const { data, error } = await supabase.functions.invoke("vtu-service", {
-          body: { action: "buy_airtime", network: r.network, phone: r.phone, amount: r.amount },
+        const success = await payWithWallet({
+          amount: Number(r.amount),
+          metadata: { transaction_type: "airtime", network: r.network, phone_number: r.phone },
         });
-        if (error || data?.error) failed++;
+        if (!success) failed++;
         else ok++;
       } catch {
         failed++;
@@ -188,7 +192,7 @@ const BulkRecharge = () => {
                   <p className="text-xs text-muted-foreground truncate">
                     {g.recipients.map((r) => r.phone).join(", ")}
                   </p>
-                  <Button className="w-full gradient-gold text-secondary-foreground" disabled={sendingId === g.id} onClick={() => sendBulkAirtime(g)}>
+                  <Button className="w-full gradient-gold text-secondary-foreground" disabled={sendingId !== null} onClick={() => sendBulkAirtime(g)}>
                     <Send className="h-4 w-4 mr-1.5" />
                     {sendingId === g.id ? "Sending..." : `Send Airtime Now (${formatCurrency(total)})`}
                   </Button>
