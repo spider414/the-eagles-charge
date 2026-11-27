@@ -1,10 +1,11 @@
 import { useEffect, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, FileText, BookMarked, Plus, Share2, CheckCircle2, Trash2 } from "lucide-react";
+import { ArrowLeft, FileText, BookMarked, Plus, Share2, CheckCircle2, Trash2, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -41,6 +42,8 @@ const BusinessTools = () => {
   const { formatCurrency } = useLanguage();
 
   const [invoices, setInvoices] = useState<InvoiceRow[]>([]);
+  const [previewInvoiceId, setPreviewInvoiceId] = useState<string | null>(null);
+  const previewInvoice = invoices.find((invoice) => invoice.id === previewInvoiceId);
   const [debts, setDebts] = useState<DebtRow[]>([]);
 
   // Invoice form
@@ -209,7 +212,10 @@ const BusinessTools = () => {
                         <Trash2 className="h-4 w-4 text-muted-foreground" />
                       </Button>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      <Button size="sm" variant="outline" onClick={() => setPreviewInvoiceId(inv.id)}>
+                        <Eye className="h-3.5 w-3.5 mr-1" /> Preview
+                      </Button>
                       <Button size="sm" variant={inv.status === "paid" ? "secondary" : "default"} onClick={() => toggleInvoicePaid(inv)}>
                         <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> {inv.status === "paid" ? "Paid" : "Mark Paid"}
                       </Button>
@@ -286,6 +292,58 @@ const BusinessTools = () => {
             </TabsContent>
           </Tabs>
         </main>
+        <Dialog open={Boolean(previewInvoice)} onOpenChange={(open) => { if (!open) setPreviewInvoiceId(null); }}>
+          <DialogContent className="w-[calc(100%-2rem)] max-w-lg max-h-[85dvh] overflow-y-auto rounded-lg p-4 sm:p-6">
+            {previewInvoice && (
+              <>
+                <DialogHeader className="pr-6 text-left">
+                  <DialogTitle>{previewInvoice.status === "paid" ? "Receipt Preview" : "Invoice Preview"}</DialogTitle>
+                  <DialogDescription className="break-words">{previewInvoice.invoice_number}</DialogDescription>
+                </DialogHeader>
+                <div className="space-y-5 min-w-0">
+                  <div className="border-b border-border pb-4 space-y-2">
+                    <h2 className="text-xl font-bold break-words">{previewInvoice.business_name}</h2>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                      <p className="text-muted-foreground">{new Date(previewInvoice.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</p>
+                      <span className="rounded border border-border bg-muted px-2 py-1 text-xs font-semibold">{previewInvoice.status.toUpperCase()}</span>
+                    </div>
+                  </div>
+                  <div className="space-y-1 break-words">
+                    <p className="text-xs text-muted-foreground">Bill to</p>
+                    <p className="font-semibold">{previewInvoice.customer_name}</p>
+                    {previewInvoice.customer_phone && <p className="text-sm text-muted-foreground">{previewInvoice.customer_phone}</p>}
+                  </div>
+                  <div>
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-border pb-2 text-xs text-muted-foreground">
+                      <span>Item / Service</span><span>Amount</span>
+                    </div>
+                    {previewInvoice.items.map((item, index) => (
+                      <div key={index} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-border py-3 text-sm">
+                        <span className="break-words">{item.name}</span><span className="text-right tabular-nums">{formatCurrency(item.amount)}</span>
+                      </div>
+                    ))}
+                    <div className="flex flex-wrap justify-between gap-2 pt-4 font-bold">
+                      <span>Total</span><span className="tabular-nums">{formatCurrency(previewInvoice.total_amount)}</span>
+                    </div>
+                  </div>
+                  {previewInvoice.status === "unpaid" && profile?.dva_account_number && (
+                    <div className="border-t border-border pt-4 space-y-1 text-sm break-words">
+                      <p className="font-semibold">Pay to</p>
+                      <p>{profile.dva_bank_name}</p>
+                      <p className="font-mono">{profile.dva_account_number}</p>
+                      <p className="text-muted-foreground">{profile.dva_account_name || profile.full_name}</p>
+                    </div>
+                  )}
+                </div>
+                <DialogFooter>
+                  <Button variant="outline" onClick={() => shareInvoice(previewInvoice)}>
+                    <Share2 className="h-4 w-4 mr-2" /> Send on WhatsApp
+                  </Button>
+                </DialogFooter>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </PageTransition>
   );
