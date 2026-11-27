@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { CheckCircle2, XCircle, Copy, Printer, ShieldCheck } from "lucide-react";
+import { CheckCircle2, XCircle, Copy, Eye, ShieldCheck } from "lucide-react";
+import RechargePinPreview from "@/components/RechargePinPreview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -32,6 +33,7 @@ const ServiceOrderList = ({ orders, deliveryPlaceholder, printable, onRefresh }:
   const { formatCurrency } = useLanguage();
   const [outputs, setOutputs] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [previewId, setPreviewId] = useState<string | null>(null);
 
   const handleProcess = async (id: string, decision: "completed" | "refunded") => {
     setBusyId(id);
@@ -57,14 +59,6 @@ const ServiceOrderList = ({ orders, deliveryPlaceholder, printable, onRefresh }:
   const copyText = async (text: string) => {
     await navigator.clipboard.writeText(text);
     toast({ title: "Copied to clipboard!" });
-  };
-
-  const printVoucher = (order: ServiceOrder) => {
-    const w = window.open("", "_blank", "width=420,height=600");
-    if (!w) return;
-    w.document.write(`<pre style="font-family:monospace;padding:16px;font-size:14px">HARMIC RECHARGE\n${order.title}\nAmount: ${formatCurrency(order.amount)}\nDate: ${new Date(order.created_at).toLocaleString()}\n\n${order.delivery_output || ""}</pre>`);
-    w.document.close();
-    w.print();
   };
 
   return (
@@ -101,16 +95,16 @@ const ServiceOrderList = ({ orders, deliveryPlaceholder, printable, onRefresh }:
                 <div className="rounded-md bg-muted/60 p-2 text-xs font-mono whitespace-pre-wrap flex items-start justify-between gap-2">
                   <span className="break-all">{o.delivery_output}</span>
                   <div className="flex gap-1 shrink-0">
-                    <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => copyText(o.delivery_output!)}>
+                    <Button size="icon" variant="ghost" className="h-7 w-7" title="Copy delivery details" aria-label="Copy delivery details" onClick={() => { if (o.delivery_output) void copyText(o.delivery_output); }}>
                       <Copy className="h-3.5 w-3.5" />
                     </Button>
-                    {printable && (
-                      <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => printVoucher(o)}>
-                        <Printer className="h-3.5 w-3.5" />
-                      </Button>
-                    )}
                   </div>
                 </div>
+              )}
+              {printable && o.delivery_output && (
+                <Button size="sm" variant="outline" onClick={() => setPreviewId(o.id)}>
+                  <Eye className="h-4 w-4 mr-2" /> Preview PINs
+                </Button>
               )}
               {isAdmin && o.status === "pending" && (
                 <div className="space-y-2 pt-1">
@@ -133,6 +127,7 @@ const ServiceOrderList = ({ orders, deliveryPlaceholder, printable, onRefresh }:
           ))
         )}
       </CardContent>
+      {printable && <RechargePinPreview order={orders.find((order) => order.id === previewId)} onClose={() => setPreviewId(null)} />}
     </Card>
   );
 };

@@ -49,6 +49,10 @@
     --glo-green: 145 70% 40%;
     --airtel-red: 0 85% 50%;
     --mobile-green: 155 65% 35%;
+    --voucher-paper: 0 0% 100%;
+    --voucher-ink: 150 30% 10%;
+    --voucher-line: 150 15% 80%;
+    --voucher-inverse: 0 0% 100%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -144,6 +148,37 @@
 }
 
 @layer components {
+  .recharge-voucher {
+    --voucher-brand: var(--primary);
+    --voucher-brand-ink: var(--voucher-inverse);
+    border: 1px dashed hsl(var(--voucher-line));
+    border-radius: 6px;
+    overflow: hidden;
+    min-width: 0;
+    background: hsl(var(--voucher-paper));
+    color: hsl(var(--voucher-ink));
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .voucher-mtn { --voucher-brand: var(--mtn-yellow); --voucher-brand-ink: var(--voucher-ink); }
+  .voucher-glo { --voucher-brand: var(--glo-green); }
+  .voucher-airtel { --voucher-brand: var(--airtel-red); }
+  .voucher-mobile { --voucher-brand: var(--mobile-green); }
+  .voucher-band {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: hsl(var(--voucher-brand));
+    color: hsl(var(--voucher-brand-ink));
+  }
+  .voucher-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background: hsl(var(--voucher-paper)); }
+  .voucher-body { padding: 12px; }
+  .voucher-pin-block { border: 1px solid hsl(var(--voucher-line)); padding: 8px; border-radius: 4px; }
+  .voucher-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed hsl(var(--voucher-line)); padding-top: 8px; }
+  .voucher-print-page { padding: 24px; background: hsl(var(--voucher-paper)); }
+  .voucher-print-page .voucher-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .network-mtn {
     --network-color: hsl(var(--mtn-yellow));
     background: linear-gradient(135deg, hsl(var(--mtn-yellow)) 0%, hsl(38, 100%, 45%) 100%);
