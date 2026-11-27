@@ -166,19 +166,21 @@
   .voucher-airtel { --voucher-brand: var(--airtel-red); }
   .voucher-mobile { --voucher-brand: var(--mobile-green); }
   .voucher-band {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 12px;
-    background: hsl(var(--voucher-brand));
+    background: repeating-linear-gradient(125deg, transparent 0 12px, hsl(var(--voucher-paper) / 0.12) 12px 14px), hsl(var(--voucher-brand));
     color: hsl(var(--voucher-brand-ink));
   }
   .voucher-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 4px; background: hsl(var(--voucher-paper)); }
   .voucher-body { padding: 12px; }
-  .voucher-pin-block { border: 1px solid hsl(var(--voucher-line)); padding: 8px; border-radius: 4px; }
+  .voucher-pin-block { border: 1px solid hsl(var(--voucher-brand) / 0.35); border-left: 3px solid hsl(var(--voucher-brand)); background: hsl(var(--voucher-brand) / 0.06); padding: 8px; border-radius: 4px; }
+  .voucher-pin-label { color: hsl(var(--voucher-ink) / 0.65); }
+  .voucher-number { color: hsl(var(--voucher-ink) / 0.65); margin-left: auto; margin-right: 8px; }
   .voucher-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed hsl(var(--voucher-line)); padding-top: 8px; }
-  .voucher-print-page { padding: 24px; background: hsl(var(--voucher-paper)); }
-  .voucher-print-page .voucher-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voucher-print-page { padding: 0; margin: 0; background: hsl(var(--voucher-paper)); }
   .network-mtn {
     --network-color: hsl(var(--mtn-yellow));
     background: linear-gradient(135deg, hsl(var(--mtn-yellow)) 0%, hsl(38, 100%, 45%) 100%);
@@ -198,4 +200,51 @@
     --network-color: hsl(var(--mobile-green));
     background: linear-gradient(135deg, hsl(var(--mobile-green)) 0%, hsl(145, 55%, 30%) 100%);
   }
+}
+
+/* Named page keeps A4 settings limited to recharge vouchers. */
+@page harmic-vouchers { size: A4 portrait; margin: 8mm; }
+@media print {
+  .voucher-print-page { page: harmic-vouchers; width: 194mm; font-family: Arial, sans-serif; }
+  .voucher-print-page .voucher-sheet { display: block; margin: 0; }
+  .voucher-print-page .voucher-a4-sheet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 27mm;
+    gap: 1mm;
+    margin: 0 !important;
+    break-inside: avoid;
+    break-after: page;
+  }
+  .voucher-print-page .voucher-a4-sheet:last-child { break-after: auto; }
+  .voucher-print-page .recharge-voucher {
+    height: 27mm;
+    border-radius: 0;
+    border-width: 0.2mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .voucher-print-page .voucher-band {
+    min-height: 6mm;
+    padding: 0.5mm 1.5mm;
+    gap: 1mm;
+    border-top: 0.8mm solid hsl(var(--voucher-brand));
+    background: hsl(var(--voucher-paper));
+    color: hsl(var(--voucher-ink));
+  }
+  .voucher-print-page .voucher-logo { width: 4.5mm; height: 4.5mm; }
+  .voucher-print-page .voucher-network { font-size: 8pt; line-height: 1; }
+  .voucher-print-page .voucher-subtitle { display: none; }
+  .voucher-print-page .voucher-value { font-size: 10pt; line-height: 1; }
+  .voucher-print-page .voucher-body { padding: 0.5mm 1.5mm; flex: 1; display: flex; flex-direction: column; gap: 0.5mm; }
+  .voucher-print-page .voucher-body > * { margin: 0 !important; }
+  .voucher-print-page .voucher-business { font-size: 7pt; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .voucher-print-page .voucher-pin-block { padding: 0.5mm 1mm; border-radius: 0; border-left-width: 0.5mm; display: flex; align-items: center; gap: 1mm; }
+  .voucher-print-page .voucher-pin-label { font-size: 5pt; line-height: 1; flex-shrink: 0; }
+  .voucher-print-page .voucher-pin-label svg { display: none; }
+  .voucher-print-page .voucher-pin { font-size: 10pt; line-height: 1.1; }
+  .voucher-print-page .voucher-serial, .voucher-print-page .voucher-dial { font-size: 6.5pt; line-height: 1.1; }
+  .voucher-print-page .voucher-footer { margin-top: auto; padding-top: 0.5mm; }
+  .voucher-print-page .voucher-footer span { font-size: 5pt; line-height: 1; }
+  .voucher-print-page .voucher-number { margin-right: 0; }
 }

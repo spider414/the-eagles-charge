@@ -1,9 +1,9 @@
 import { useRef } from "react";
-import { Copy, Printer } from "lucide-react";
+import { Copy, Printer, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { parseRechargeVouchers } from "@/lib/rechargeVouchers";
+import { parseRechargeVouchers, paginateRechargeVouchers, VOUCHERS_PER_A4 } from "@/lib/rechargeVouchers";
 import type { ServiceOrder } from "@/components/ServiceOrderList";
 import mtnLogo from "@/assets/networks/mtn-logo.png";
 import gloLogo from "@/assets/networks/glo-logo.png";
@@ -24,6 +24,7 @@ export default function RechargePinPreview({ order, onClose }: Props) {
   const { toast } = useToast();
   const network = networks[String(order?.details.Network || "").toLowerCase()];
   const vouchers = parseRechargeVouchers(order?.delivery_output || "");
+  const pages = paginateRechargeVouchers(vouchers);
 
   const copyPin = async (pin: string) => {
     try {
@@ -60,38 +61,43 @@ export default function RechargePinPreview({ order, onClose }: Props) {
       <DialogContent className="max-w-2xl w-[calc(100%-2rem)] max-h-[85dvh] overflow-y-auto p-4 sm:p-6">
         <DialogHeader className="pr-7">
           <DialogTitle className="tracking-normal">Recharge PIN preview</DialogTitle>
-          <DialogDescription>{order?.title}</DialogDescription>
+          <DialogDescription>{order?.title} · {pages.length} A4 {pages.length === 1 ? "sheet" : "sheets"}</DialogDescription>
         </DialogHeader>
-        <div ref={sheet} className="voucher-sheet grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {vouchers.map((voucher, index) => (
+        <div ref={sheet} className="voucher-sheet space-y-3">
+          {pages.map((page, pageIndex) => (
+          <div key={pageIndex} className="voucher-a4-sheet grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {page.map((voucher, index) => (
             <article key={index} className={`recharge-voucher ${network?.theme || "voucher-default"}`}>
               <header className="voucher-band">
                 {network && <img src={network.logo} alt={network.name} className="voucher-logo" />}
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-sm">{network?.name || String(order?.details.Network || "Recharge")}</p>
-                  <p className="text-xs">Recharge voucher</p>
+                  <p className="voucher-network font-bold text-sm">{network?.name || String(order?.details.Network || "Recharge")}</p>
+                  <p className="voucher-subtitle text-xs">Recharge voucher</p>
                 </div>
-                <strong className="text-lg shrink-0">{order?.details.Value}</strong>
+                <strong className="voucher-value text-lg shrink-0">{order?.details.Value}</strong>
               </header>
               <div className="voucher-body space-y-3">
-                <p className="text-sm font-semibold break-words">{order?.details.Business || "HARMIC RECHARGE"}</p>
+                <p className="voucher-business text-sm font-semibold break-words" title={String(order?.details.Business || "HARMIC RECHARGE")}>{order?.details.Business || "HARMIC RECHARGE"}</p>
                 <div className="voucher-pin-block">
-                  <p className="text-xs font-semibold">PIN</p>
-                  <p className="font-mono text-lg font-bold break-all select-all">{voucher.pin}</p>
+                  <p className="voucher-pin-label text-xs font-semibold"><Zap className="inline h-3 w-3 mr-1" aria-hidden="true" />Recharge PIN</p>
+                  <p className="voucher-pin font-mono text-lg font-bold break-all select-all">{voucher.pin}</p>
                 </div>
-                {voucher.serial && <p className="text-xs break-all">Serial: <span className="font-mono select-all">{voucher.serial}</span></p>}
-                <p className="text-xs">Dial <strong className="font-mono break-all">*311*{voucher.pin.replace(/[\s-]/g, "")}#</strong></p>
+                {voucher.serial && <p className="voucher-serial text-xs break-all">Serial: <span className="font-mono select-all">{voucher.serial}</span></p>}
+                <p className="voucher-dial text-xs">Dial <strong className="font-mono break-all">*311*{voucher.pin.replace(/[\s-]/g, "")}#</strong></p>
                 <footer className="voucher-footer">
                   <span className="text-[10px] font-semibold">HARMIC RECHARGE</span>
-                  <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={`Copy PIN ${index + 1}`} title="Copy PIN" onClick={() => copyPin(voucher.pin)}>
+                  <span className="voucher-number text-[10px]">{String(pageIndex * VOUCHERS_PER_A4 + index + 1).padStart(2, "0")} / {vouchers.length}</span>
+                  <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={`Copy PIN ${pageIndex * VOUCHERS_PER_A4 + index + 1}`} title="Copy PIN" onClick={() => copyPin(voucher.pin)}>
                     <Copy className="h-3.5 w-3.5" />
                   </Button>
                 </footer>
               </div>
             </article>
           ))}
+          </div>
+          ))}
         </div>
-        <Button onClick={print} disabled={!vouchers.length}><Printer className="h-4 w-4 mr-2" />Print PINs</Button>
+        <Button onClick={print} disabled={!vouchers.length}><Printer className="h-4 w-4 mr-2" />Print A4 sheets</Button>
       </DialogContent>
     </Dialog>
   );
