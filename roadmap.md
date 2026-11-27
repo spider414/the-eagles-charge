@@ -25,6 +25,7 @@
 
 ## Automatic Fulfillment — Requested
 - [ ] Termii SMS — verify existing credential, approved sender ID, account base URL, and delivery reporting before enabling live sending
-- [ ] Reloadly vouchers — connect live account, retrieve real products and prices, and add safe order delivery/reconciliation
+- [ ] Voucher provider connection — owner deferred Reloadly; its current onboarding policy excludes Nigeria, and Prestmit is an alternative pending owner choice and account approval
 - [ ] VTPass betting — confirm supported services and purchase credentials before enabling automatic funding
 - [ ] Automatic fulfillment safety — atomic order claims, server pricing, provider references, reconciliation, and verified completion/refunds
+- [x] Research startup-friendly voucher API alternatives and explain onboarding requirements — Prestmit explicitly serves startups/developers; business verification and personal-email acceptance remain unconfirmed
