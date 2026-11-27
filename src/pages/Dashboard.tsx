@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, Link } from "react-router-dom";
-import { Phone, Wifi, Zap, Tv, Globe, History, Users, LogOut, Wallet, Plus, User, Settings, Building2, Copy, Check, Gift, Bell, BookOpen, ShieldCheck, Flame, PiggyBank, Briefcase, Store, Send, Split, Ticket, ArrowLeftRight } from "lucide-react";
+import { Phone, Wifi, Zap, Tv, Globe, History, Users, LogOut, Wallet, Plus, User, Settings, Building2, Copy, Check, Gift, Bell, BookOpen, ShieldCheck, Flame, PiggyBank, Briefcase, Store, Send, Split, Ticket, ArrowLeftRight, Trophy, Printer, MessageSquareText, Bus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/AuthContext";
@@ -437,6 +437,61 @@ const Dashboard = () => {
                     <Ticket className="h-4 w-4 text-white" />
                   </div>
                   <span className="text-[10px] font-semibold">Events & Dues</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/gift-cards">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-pink-500 flex items-center justify-center mb-1.5">
+                    <Gift className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Gift Cards</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/betting">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-green-600 flex items-center justify-center mb-1.5">
+                    <Trophy className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Betting Funding</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/recharge-pins">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-amber-600 flex items-center justify-center mb-1.5">
+                    <Printer className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">e-PIN Printing</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/bulk-sms">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center mb-1.5">
+                    <MessageSquareText className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Bulk SMS</span>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/travel">
+              <Card className="hover:shadow-card hover:border-primary/20 transition-all cursor-pointer h-full">
+                <CardContent className="p-2 flex flex-col items-center text-center">
+                  <div className="w-8 h-8 rounded-lg bg-slate-600 flex items-center justify-center mb-1.5">
+                    <Bus className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="text-[10px] font-semibold">Travel & Transport</span>
                 </CardContent>
               </Card>
             </Link>

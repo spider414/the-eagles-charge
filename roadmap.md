@@ -13,10 +13,12 @@
 - [x] Event Tickets & School/Church Dues collection
 - [x] Airtime-to-Cash Request Desk (user submission + admin approval & wallet credit)
 
-## Phase 3 — Partner-Dependent Services (Waiting on External API Keys/Providers)
-- [ ] Betting Wallet Funding (requires betting provider API key)
-- [ ] Recharge Card PIN Printing / e-PINs (requires e-PIN provider endpoint)
-- [ ] Bulk SMS (requires Termii / BulkSMSNigeria API key)
-- [ ] Gift Cards (requires Reloadly / Chimoney API key)
-- [ ] Virtual Dollar Card (requires Maplerad / Bridgecard / Sudo Africa partner)
-- [ ] Bus & Flight Booking (requires travel aggregator API)
+## Phase 3 — Expanded Services (Wallet-Backed + Admin Fulfillment Desk Done)
+- [x] Betting Wallet Funding (SportyBet, Bet9ja, 1xBet, BetKing, etc.) — wallet debit + admin fulfillment/refund
+- [x] Recharge Card PIN Printing (e-PINs) — wallet debit + printable voucher output
+- [x] Bulk SMS — sender ID, recipient counter, wallet debit + admin fulfillment/refund
+- [x] Gift Cards & Digital Vouchers — wallet debit + voucher code delivery/refund
+- [x] Travel & Transport (Interstate Bus & Domestic Flights) — wallet debit + PNR/ticket delivery/refund
+- [x] Loyalty Cashback ("Buy 5, Get ₦100 Bonus" punch card in Daily Rewards)
+- [ ] Optional live auto-API connections (Termii, Reloadly, VTPass Betting, Travel aggregator) — waiting on provider API keys from owner
+- [ ] Virtual Dollar Card — waiting on licensed card issuer partner (Maplerad / Bridgecard / Sudo Africa)

@@ -42,6 +42,11 @@ import BulkRecharge from "./pages/BulkRecharge";
 import BillSplit from "./pages/BillSplit";
 import EventsDues from "./pages/EventsDues";
 import AirtimeToCash from "./pages/AirtimeToCash";
+import GiftCards from "./pages/GiftCards";
+import BettingFunding from "./pages/BettingFunding";
+import RechargePins from "./pages/RechargePins";
+import BulkSms from "./pages/BulkSms";
+import TravelBooking from "./pages/TravelBooking";
 import AdminLayout from "@/components/AdminLayout";
 import AdminOverview from "./pages/admin/AdminOverview";
 import AdminEmail from "./pages/admin/AdminEmail";
@@ -111,6 +116,11 @@ const App = () => {
                   <Route path="/bill-split" element={<BillSplit />} />
                   <Route path="/events-dues" element={<EventsDues />} />
                   <Route path="/airtime-to-cash" element={<AirtimeToCash />} />
+                  <Route path="/gift-cards" element={<GiftCards />} />
+                  <Route path="/betting" element={<BettingFunding />} />
+                  <Route path="/recharge-pins" element={<RechargePins />} />
+                  <Route path="/bulk-sms" element={<BulkSms />} />
+                  <Route path="/travel" element={<TravelBooking />} />
                   <Route path="/admin" element={<AdminLayout />}>
                     <Route index element={<AdminOverview />} />
                     <Route path="email" element={<AdminEmail />} />

@@ -1304,6 +1304,51 @@ export type Database = {
           },
         ]
       }
+      service_orders: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          category: string
+          created_at: string
+          delivery_output: string | null
+          details: Json
+          id: string
+          processed_at: string | null
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          category: string
+          created_at?: string
+          delivery_output?: string | null
+          details?: Json
+          id?: string
+          processed_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          category?: string
+          created_at?: string
+          delivery_output?: string | null
+          details?: Json
+          id?: string
+          processed_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       transactions: {
         Row: {
           amount: number
@@ -1395,6 +1440,7 @@ export type Database = {
           id: string
           last_checkin_date: string | null
           longest_streak: number
+          loyalty_bonuses_claimed: number
           points_balance: number
           total_points_earned: number
           updated_at: string
@@ -1406,6 +1452,7 @@ export type Database = {
           id?: string
           last_checkin_date?: string | null
           longest_streak?: number
+          loyalty_bonuses_claimed?: number
           points_balance?: number
           total_points_earned?: number
           updated_at?: string
@@ -1417,6 +1464,7 @@ export type Database = {
           id?: string
           last_checkin_date?: string | null
           longest_streak?: number
+          loyalty_bonuses_claimed?: number
           points_balance?: number
           total_points_earned?: number
           updated_at?: string
@@ -1468,6 +1516,7 @@ export type Database = {
       }
       claim_admin: { Args: never; Returns: boolean }
       claim_daily_checkin: { Args: { p_user_id: string }; Returns: Json }
+      claim_loyalty_punch_bonus: { Args: { p_user_id: string }; Returns: Json }
       cleanup_expired_otps: { Args: never; Returns: undefined }
       credit_wallet: {
         Args: { p_amount: number; p_profile_id: string }
@@ -1493,11 +1542,30 @@ export type Database = {
         Returns: boolean
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
+      place_service_order: {
+        Args: {
+          p_amount: number
+          p_category: string
+          p_details?: Json
+          p_title: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       process_airtime_to_cash: {
         Args: {
           p_admin_note?: string
           p_decision: string
           p_request_id: string
+        }
+        Returns: Json
+      }
+      process_service_order: {
+        Args: {
+          p_admin_note?: string
+          p_decision: string
+          p_delivery_output?: string
+          p_order_id: string
         }
         Returns: Json
       }

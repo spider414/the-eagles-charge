@@ -109,6 +109,54 @@ Deno.serve(async (req) => {
       return json(data);
     }
 
+    if (action === "place_service_order") {
+      const category = typeof body?.category === "string" ? body.category : "";
+      const title = typeof body?.title === "string" ? body.title.trim() : "";
+      const amount = Number(body?.amount);
+      const details = body?.details && typeof body.details === "object" ? body.details : {};
+      if (!category || !title || !Number.isFinite(amount) || amount < 50) {
+        return json({ error: "Valid category, title, and amount (₦50+) required" }, 400);
+      }
+      const { data, error } = await admin.rpc("place_service_order", {
+        p_user_id: userId,
+        p_category: category,
+        p_title: title,
+        p_amount: amount,
+        p_details: details,
+      });
+      if (error) return json({ error: error.message }, 400);
+      return json(data);
+    }
+
+    if (action === "process_service_order") {
+      const { data: isAdmin } = await admin.rpc("has_role", {
+        _user_id: userId,
+        _role: "admin",
+      });
+      if (!isAdmin) return json({ error: "Admin access required" }, 403);
+      const orderId = typeof body?.order_id === "string" ? body.order_id : "";
+      const decision = body?.decision === "completed" || body?.decision === "refunded" ? body.decision : "";
+      const deliveryOutput = typeof body?.delivery_output === "string" ? body.delivery_output : null;
+      const adminNote = typeof body?.admin_note === "string" ? body.admin_note : null;
+      if (!orderId || !decision) return json({ error: "order_id and decision required" }, 400);
+      const { data, error } = await admin.rpc("process_service_order", {
+        p_order_id: orderId,
+        p_decision: decision,
+        p_delivery_output: deliveryOutput,
+        p_admin_note: adminNote,
+      });
+      if (error) return json({ error: error.message }, 400);
+      return json(data);
+    }
+
+    if (action === "claim_loyalty_punch_bonus") {
+      const { data, error } = await admin.rpc("claim_loyalty_punch_bonus", {
+        p_user_id: userId,
+      });
+      if (error) return json({ error: error.message }, 400);
+      return json(data);
+    }
+
     return json({ error: "Unknown action" }, 400);
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Unexpected error";

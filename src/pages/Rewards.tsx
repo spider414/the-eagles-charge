@@ -15,6 +15,7 @@ interface RewardState {
   longest_streak: number;
   last_checkin_date: string | null;
   total_points_earned: number;
+  loyalty_bonuses_claimed?: number;
 }
 
 interface LedgerRow {
@@ -36,6 +37,7 @@ const Rewards = () => {
 
   const [rewards, setRewards] = useState<RewardState | null>(null);
   const [ledger, setLedger] = useState<LedgerRow[]>([]);
+  const [purchaseCount, setPurchaseCount] = useState(0);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ const Rewards = () => {
 
   const loadData = useCallback(async () => {
     if (!user) return;
-    const [{ data: r }, { data: l }] = await Promise.all([
+    const [{ data: r }, { data: l }, { count }] = await Promise.all([
       supabase.from("user_rewards" as never).select("*").eq("user_id", user.id).maybeSingle(),
       supabase
         .from("reward_ledger" as never)
@@ -52,6 +54,12 @@ const Rewards = () => {
         .eq("user_id", user.id)
         .order("created_at", { ascending: false })
         .limit(20),
+      supabase
+        .from("transactions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("status", "completed")
+        .neq("transaction_type", "wallet_topup"),
     ]);
     setRewards((r as unknown as RewardState) ?? {
       points_balance: 0,
@@ -59,8 +67,10 @@ const Rewards = () => {
       longest_streak: 0,
       last_checkin_date: null,
       total_points_earned: 0,
+      loyalty_bonuses_claimed: 0,
     });
     setLedger((l as unknown as LedgerRow[]) ?? []);
+    setPurchaseCount(count ?? 0);
   }, [user]);
 
   useEffect(() => {
@@ -72,6 +82,32 @@ const Rewards = () => {
   const redeemablePoints = Math.floor(points / 100) * 100;
   const redeemableNaira = (redeemablePoints / 100) * 50;
   const streakDay = rewards ? rewards.current_streak % 7 || (rewards.current_streak > 0 ? 7 : 0) : 0;
+  const claimedBonuses = rewards?.loyalty_bonuses_claimed ?? 0;
+  const unlockedBonuses = Math.max(0, Math.floor(purchaseCount / 5) - claimedBonuses);
+  const currentPunch = unlockedBonuses > 0 ? 5 : purchaseCount % 5;
+
+  const handleClaimLoyaltyBonus = async () => {
+    setBusy(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("harmic-tools", {
+        body: { action: "claim_loyalty_punch_bonus" },
+      });
+      if (error || data?.error) throw new Error(data?.error || error?.message);
+      toast({
+        title: "Buy 5, Get 1 Bonus Claimed!",
+        description: `${formatCurrency(data.bonus_amount)} added to your Harmic wallet.`,
+      });
+      await Promise.all([loadData(), refreshProfile()]);
+    } catch (err) {
+      toast({
+        title: "Not unlocked yet",
+        description: err instanceof Error ? err.message : "Complete 5 purchases to unlock",
+        variant: "destructive",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const handleCheckIn = async () => {
     setBusy(true);
@@ -196,6 +232,34 @@ const Rewards = () => {
                   Convert {redeemablePoints >= 100 ? formatCurrency(redeemableNaira) : "100+ pts"}
                 </Button>
               </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm flex items-center justify-between">
+                <span className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-amber-500" /> Buy 5, Get ₦100 Cashback Bonus</span>
+                <span className="text-xs text-muted-foreground">{currentPunch}/5 purchases</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="grid grid-cols-5 gap-2">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <div
+                    key={n}
+                    className={`rounded-lg py-2.5 text-center text-xs font-bold border ${
+                      n <= currentPunch
+                        ? "bg-primary/15 border-primary text-primary"
+                        : "bg-muted/40 border-border text-muted-foreground"
+                    }`}
+                  >
+                    #{n}
+                  </div>
+                ))}
+              </div>
+              <Button className="w-full" disabled={busy || unlockedBonuses < 1} onClick={handleClaimLoyaltyBonus}>
+                {unlockedBonuses > 0 ? `Claim ₦100 Loyalty Bonus (${unlockedBonuses} ready)` : `Complete ${5 - currentPunch} more purchase(s) to unlock ₦100`}
+              </Button>
             </CardContent>
           </Card>
 
