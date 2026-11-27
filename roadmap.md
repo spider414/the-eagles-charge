@@ -22,3 +22,9 @@
 - [x] Loyalty Cashback ("Buy 5, Get ₦100 Bonus" punch card in Daily Rewards)
 - [ ] Optional live auto-API connections (Termii, Reloadly, VTPass Betting, Travel aggregator) — waiting on provider API keys from owner
 - [ ] Virtual Dollar Card — waiting on licensed card issuer partner (Maplerad / Bridgecard / Sudo Africa)
+
+## Automatic Fulfillment — Requested
+- [ ] Termii SMS — verify existing credential, approved sender ID, account base URL, and delivery reporting before enabling live sending
+- [ ] Reloadly vouchers — connect live account, retrieve real products and prices, and add safe order delivery/reconciliation
+- [ ] VTPass betting — confirm supported services and purchase credentials before enabling automatic funding
+- [ ] Automatic fulfillment safety — atomic order claims, server pricing, provider references, reconciliation, and verified completion/refunds
