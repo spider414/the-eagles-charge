@@ -4,6 +4,7 @@ import { ArrowLeft, PiggyBank, Users, Plus, ArrowDownToLine, ArrowUpFromLine, Tr
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/contexts/AuthContext";
@@ -57,6 +58,8 @@ const Savings = () => {
   const [ajoName, setAjoName] = useState("");
   const [ajoAmount, setAjoAmount] = useState("");
   const [ajoMembersText, setAjoMembersText] = useState("");
+  const [ajoErrors, setAjoErrors] = useState<Partial<Record<"name" | "amount" | "members", string>>>({});
+  const [creatingAjo, setCreatingAjo] = useState(false);
 
   useEffect(() => {
     if (!isLoading && !user) navigate("/auth");
@@ -134,26 +137,37 @@ const Savings = () => {
 
   const createAjo = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (creatingAjo) return;
+    if (!user) {
+      navigate("/auth");
+      return;
+    }
     const amt = Number(ajoAmount);
-    const names = ajoMembersText.split(",").map((s) => s.trim()).filter(Boolean);
-    if (!user || !ajoName.trim() || !Number.isFinite(amt) || amt < 500 || names.length < 2) {
-      toast({ title: "Enter group name, amount (₦500+), and at least 2 member names", variant: "destructive" });
-      return;
-    }
+    const names = ajoMembersText.split(/[,;\r\n]+/).map((s) => s.trim()).filter(Boolean);
+    const errors: typeof ajoErrors = {};
+    if (!ajoName.trim()) errors.name = "Enter a group name.";
+    if (!Number.isFinite(amt) || amt < 500) errors.amount = "Contribution must be at least ₦500 per member.";
+    if (names.length < 2) errors.members = "Add at least 2 member names.";
+    setAjoErrors(errors);
+    if (Object.keys(errors).length > 0) return;
     const members: AjoMember[] = names.map((name) => ({ name, phone: "", paid: false, collected: false }));
-    const { error } = await supabase.from("ajo_groups" as never).insert({
-      user_id: user.id,
-      name: ajoName.trim(),
-      contribution_amount: amt,
-      members,
-    } as never);
-    if (error) {
-      toast({ title: "Could not create Ajo group", description: error.message, variant: "destructive" });
-      return;
+    setCreatingAjo(true);
+    try {
+      const { error } = await supabase.from("ajo_groups" as never).insert({
+        user_id: user.id,
+        name: ajoName.trim(),
+        contribution_amount: amt,
+        members,
+      } as never);
+      if (error) throw error;
+      setAjoName(""); setAjoAmount(""); setAjoMembersText("");
+      toast({ title: "Ajo group created" });
+      await loadAll();
+    } catch (error) {
+      toast({ title: "Could not create Ajo group", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
+    } finally {
+      setCreatingAjo(false);
     }
-    setAjoName(""); setAjoAmount(""); setAjoMembersText("");
-    toast({ title: "Ajo group created" });
-    loadAll();
   };
 
   const toggleAjoMember = async (group: AjoGroup, idx: number, field: "paid" | "collected") => {
@@ -267,11 +281,23 @@ const Savings = () => {
               <Card>
                 <CardHeader className="pb-2"><CardTitle className="text-sm">Start an Ajo / Contribution Circle</CardTitle></CardHeader>
                 <CardContent>
-                  <form onSubmit={createAjo} className="space-y-2.5">
-                    <Input placeholder="Group name (e.g. Office Monthly Ajo)" value={ajoName} onChange={(e) => setAjoName(e.target.value)} />
-                    <Input type="number" min={500} placeholder="Amount per member (₦)" value={ajoAmount} onChange={(e) => setAjoAmount(e.target.value)} />
-                    <Input placeholder="Members separated by commas (e.g. Chidi, Tunde, Amina)" value={ajoMembersText} onChange={(e) => setAjoMembersText(e.target.value)} />
-                    <Button type="submit" className="w-full"><Plus className="h-4 w-4 mr-1.5" /> Create Ajo Circle</Button>
+                  <form onSubmit={createAjo} noValidate className="space-y-2.5">
+                    <div className="space-y-1">
+                      <label htmlFor="ajo-name" className="text-sm font-medium">Group name</label>
+                      <Input id="ajo-name" placeholder="Office Monthly Ajo" value={ajoName} aria-invalid={!!ajoErrors.name} aria-describedby={ajoErrors.name ? "ajo-name-error" : undefined} onChange={(e) => { setAjoName(e.target.value); setAjoErrors((prev) => ({ ...prev, name: undefined })); }} />
+                      {ajoErrors.name && <p id="ajo-name-error" role="alert" className="text-xs text-destructive">{ajoErrors.name}</p>}
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="ajo-amount" className="text-sm font-medium">Amount per member (₦)</label>
+                      <Input id="ajo-amount" type="number" min={500} placeholder="500" value={ajoAmount} aria-invalid={!!ajoErrors.amount} aria-describedby={ajoErrors.amount ? "ajo-amount-error" : undefined} onChange={(e) => { setAjoAmount(e.target.value); setAjoErrors((prev) => ({ ...prev, amount: undefined })); }} />
+                      {ajoErrors.amount && <p id="ajo-amount-error" role="alert" className="text-xs text-destructive">{ajoErrors.amount}</p>}
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="ajo-members" className="text-sm font-medium">Member names</label>
+                      <Textarea id="ajo-members" placeholder={"Chidi\nTunde\nAmina"} value={ajoMembersText} aria-invalid={!!ajoErrors.members} aria-describedby={ajoErrors.members ? "ajo-members-error" : undefined} onChange={(e) => { setAjoMembersText(e.target.value); setAjoErrors((prev) => ({ ...prev, members: undefined })); }} />
+                      {ajoErrors.members && <p id="ajo-members-error" role="alert" className="text-xs text-destructive">{ajoErrors.members}</p>}
+                    </div>
+                    <Button type="submit" className="w-full" disabled={creatingAjo}><Plus className="h-4 w-4 mr-1.5" /> {creatingAjo ? "Creating…" : "Create Ajo Circle"}</Button>
                   </form>
                 </CardContent>
               </Card>
